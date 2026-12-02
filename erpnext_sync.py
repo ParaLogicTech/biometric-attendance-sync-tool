@@ -120,6 +120,13 @@ def pull_process_and_push_data(device, device_attendance_logs=None):
                     break
 
     for device_attendance_log in device_attendance_logs[index_of_last+1:]:
+        # devices can hold junk punches without a user (e.g. after a clock reset), which ERPNext rejects
+        if not str(device_attendance_log['user_id'] or '').strip():
+            attendance_failed_logger.error("\t".join(["Skipped: empty user_id", str(device_attendance_log['uid']),
+                str(device_attendance_log['user_id']), str(device_attendance_log['timestamp'].timestamp()),
+                str(device_attendance_log['punch']), str(device_attendance_log['status']),
+                json.dumps(device_attendance_log, default=str)]))
+            continue
         punch_direction = device['punch_direction']
         if punch_direction == 'AUTO':
             if device_attendance_log['punch'] in device_punch_values_OUT:
