@@ -1,4 +1,4 @@
 requests
-pickledb
+pickledb>=1.4,<2
 pyzk
 PyQt5
