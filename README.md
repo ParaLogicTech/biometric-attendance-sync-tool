@@ -17,7 +17,7 @@ Python Scripts to poll your biometric attendance system _(BAS)_ for logs and syn
 
 
 ## Pre-requisites
-* Python 3.6+
+* Python 3.10+
 
 
 ## Usage
